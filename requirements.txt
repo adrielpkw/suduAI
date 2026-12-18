@@ -1,0 +1,15 @@
+# Pinned by the brief
+langchain==1.0.4
+langgraph==1.0.3
+# Transitive pins that are NOT optional: with only the two lines above, pip resolves
+# langgraph-prebuilt 1.0.13 / langchain-core 1.9.x, and `from langchain.agents import
+# create_agent` fails with "cannot import name 'ExecutionInfo' from 'langgraph.runtime'".
+langgraph-prebuilt==1.0.2
+langchain-core==1.0.3
+# Model provider (only needed for a live model; demos/tests run without it)
+langchain-anthropic==1.0.1
+# Semantic strategy (local TF-IDF)
+scikit-learn>=1.5
+numpy>=1.26
+# Tests
+pytest>=8

@@ -1,0 +1,81 @@
+## CatalogService.search baseline: top-1 10/20
+     - 'armoured cable 6mm': got P-0013, expected P-0022
+     - 'TORQMAX': got P-0042, expected P-0043
+     - 'wd40': got None, expected P-0055
+     - 'elcb': got None, expected P-0026
+     - 'hard hat with vents': got P-0016, expected P-0049
+     - 'rust loosener can': got P-0061, expected P-0055
+     - 'disposable hand protection': got P-0029, expected P-0050
+     - 'fluorescent worker jacket': got None, expected P-0052
+     - 'spike arrestor for switchboard': got P-0002, expected P-0029
+     - 'dynabolt': got None, expected P-0007
+
+## v1: top-1 15/20  (expected in top-5: 16/20)
+   decisions: auto-select 8 (8 correct), needs_clarification 8 (expected product among options in 8), no_results 4
+   failing queries:
+     - 'armoured cable 6mm': got P-0013, expected P-0022 [needs_clarification]
+     - 'elcb': got None, expected P-0026 [no_results]
+     - 'rust loosener can': got None, expected P-0055 [no_results]
+     - 'disposable hand protection': got None, expected P-0050 [no_results]
+     - 'spike arrestor for switchboard': got None, expected P-0029 [no_results]
+
+## v1b: top-1 16/20  (expected in top-5: 16/20)
+   decisions: auto-select 9 (9 correct), needs_clarification 7 (expected product among options in 7), no_results 4
+   failing queries:
+     - 'elcb': got None, expected P-0026 [no_results]
+     - 'rust loosener can': got None, expected P-0055 [no_results]
+     - 'disposable hand protection': got None, expected P-0050 [no_results]
+     - 'spike arrestor for switchboard': got None, expected P-0029 [no_results]
+
+## v2: top-1 20/20  (expected in top-5: 20/20)
+   decisions: auto-select 8 (8 correct), needs_clarification 12 (expected product among options in 12), no_results 0
+   failing queries:
+
+## v2-no-thesaurus: top-1 14/20  (expected in top-5: 14/20)
+   decisions: auto-select 8 (8 correct), needs_clarification 7 (expected product among options in 6), no_results 5
+   failing queries:
+     - 'elcb': got None, expected P-0026 [no_results]
+     - 'rust loosener can': got None, expected P-0055 [no_results]
+     - 'disposable hand protection': got P-0029, expected P-0050 [needs_clarification]
+     - 'fluorescent worker jacket': got None, expected P-0052 [no_results]
+     - 'spike arrestor for switchboard': got None, expected P-0029 [no_results]
+     - 'dynabolt': got None, expected P-0007 [no_results]
+
+## v2-keyword-only: top-1 12/20  (expected in top-5: 14/20)
+   decisions: auto-select 9 (9 correct), needs_clarification 6 (expected product among options in 5), no_results 5
+   failing queries:
+     - 'heavy duty galvanised hex bolt m12': got P-0001, expected P-0002 [needs_clarification]
+     - 'brass cable gland pg16': got P-0017, expected P-0018 [needs_clarification]
+     - 'elcb': got None, expected P-0026 [no_results]
+     - 'rust loosener can': got None, expected P-0055 [no_results]
+     - 'disposable hand protection': got P-0029, expected P-0050 [needs_clarification]
+     - 'fluorescent worker jacket': got None, expected P-0052 [no_results]
+     - 'spike arrestor for switchboard': got None, expected P-0029 [no_results]
+     - 'dynabolt': got None, expected P-0007 [no_results]
+
+# Held-out regression set (23 queries I wrote; null = not in catalog). Its results were visible during the weight sweep, so this is a regression check, NOT a blind test.
+
+## v1 [held-out]: top-1 22/23  (expected in top-5: 20/23)
+   decisions: auto-select 17 (17 correct), needs_clarification 3 (expected product among options in 3), no_results 3
+   failing queries:
+     - 'cordless drill with batteries': got P-0044, expected P-0047 [needs_clarification]
+
+## v1b [held-out]: top-1 22/23  (expected in top-5: 20/23)
+   decisions: auto-select 17 (17 correct), needs_clarification 3 (expected product among options in 3), no_results 3
+   failing queries:
+     - 'cordless drill with batteries': got P-0044, expected P-0047 [needs_clarification]
+
+## v2 [held-out]: top-1 22/23  (expected in top-5: 20/23)
+   decisions: auto-select 15 (15 correct), needs_clarification 5 (expected product among options in 5), no_results 3
+   failing queries:
+     - 'cordless drill with batteries': got P-0044, expected P-0047 [needs_clarification]
+
+## v2-no-thesaurus [held-out]: top-1 22/23  (expected in top-5: 20/23)
+   decisions: auto-select 15 (15 correct), needs_clarification 5 (expected product among options in 5), no_results 3
+   failing queries:
+     - 'cordless drill with batteries': got P-0044, expected P-0047 [needs_clarification]
+
+## v2-keyword-only [held-out]: top-1 22/23  (expected in top-5: 20/23)
+   decisions: auto-select 15 (15 correct), needs_clarification 5 (expected product among options in 5), no_results 3
+   failing queries:
+     - 'cordless drill with batteries': got P-0044, expected P-0047 [needs_clarification]
